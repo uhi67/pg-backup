@@ -8,7 +8,8 @@
 #      APP_BACKUP_DIR
 
 if [ "$APP_DB_PASSWORD" == "" ]; then
-  export APP_DB_PASSWORD=$(cat $APP_DB_PASSWORD_FILE)
+  # shellcheck disable=SC2155
+  export APP_DB_PASSWORD=$(cat "$APP_DB_PASSWORD_FILE")
 fi
 if [ "$APP_DB_PASSWORD" == "" ]; then
   echo "Warning: no password is set in APP_DB_PASSWORD neither APP_DB_PASSWORD_FILE ($APP_DB_PASSWORD_FILE)"
@@ -29,10 +30,20 @@ if [ "$1" == "" ]; then
   ls "$APP_BACKUP_DIR"
   exit 2
 else
-  if [ ! -f "$APP_BACKUP_DIR"/$1 ]; then
+  if [ ! -f "$APP_BACKUP_DIR"/"$1" ]; then
     echo "File $APP_BACKUP_DIR/$1 not found"
     exit 3
   fi
   echo "Restoring database $1..."
-  gzip -d -c "$APP_BACKUP_DIR"/$1 | psql -h $APP_DB_HOST -p $APP_DB_PORT -U $APP_DB_USER -d $APP_DB_NAME -w
+  case "$1" in
+    *.gz)
+      gzip -d -c "$APP_BACKUP_DIR"/"$1" | psql -h "$APP_DB_HOST" -p "$APP_DB_PORT" -U "$APP_DB_USER" -d "$APP_DB_NAME" -w
+      ;;
+    *.sql)
+      psql -h "$APP_DB_HOST" -p "$APP_DB_PORT" -U "$APP_DB_USER" -d "$APP_DB_NAME" -w < "$APP_BACKUP_DIR"/"$1"
+      ;;
+    *)
+    echo "Please specify a filename with .gz or .sql extension"
+    ;;
+  esac
 fi

@@ -1,7 +1,9 @@
 pg-backup
 =========
 
-A side-car container to backup and restore PostgreSQL database.
+A side-car container to back up and restore PostgreSQL databases.
+
+Version 1.2.0
 
 Example usage
 -------------
@@ -26,13 +28,27 @@ Example usage
       - app_db_password
 ```
 
+The scheduled backup operation is performed by the `cron` service. Manual backup can be done any time by running `backup.sh` in the container.
+The backup file is stored in the backup directory defined by the `APP_BACKUP_DIR` environment variable.
+The backup file name is composed of the database name and the current date and time. The backup file is compressed with gzip.
+Also, a log file is created in the backup directory with the same name as the backup file. In addition, the last log file is always copied to there as 'last.log'.
+
 Restoring can be done manually by running the following command:
 
 `restore.sh <filename>`
 
 The backup file to restore must be in the backup directory defined by the `APP_BACKUP_DIR` environment variable.
+Without a filename, the command lists all files in the backup directory.
+Only .gz and .sql files are accepted.
 
 Development informations
 -------------------------
 
-1. The image is automatically built on GitHub triggered by push operations.
+1. The image is automatically built on GitHub triggered by push operations. The image is tagged with the git tag.
+
+Change log
+----------
+
+Version 1.2.0 -- 2025-09-15
+
+- Added support for uncompressed .sql files in restore.sh
