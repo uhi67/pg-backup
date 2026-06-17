@@ -18,10 +18,9 @@ if [ "$APP_DB_NAME" == "" ]; then
   exit 1
 fi
 TIMESTAMP=`date "+%Y-%m-%d_%H-%M-%S"`
-export PGPASSWORD="$APP_DB_PASSWORD"
 
 echo "Starting backup into: $APP_BACKUP_DIR/$APP_DB_NAME-$TIMESTAMP.gz"
-pg_dump -h $APP_DB_HOST -p $APP_DB_PORT -U $APP_DB_USER -w $APP_DB_NAME 2> "$APP_BACKUP_DIR/$APP_DB_NAME-$TIMESTAMP.log" | gzip -c > "$APP_BACKUP_DIR/$APP_DB_NAME-$TIMESTAMP.tmp"
+PGPASSWORD="$APP_DB_PASSWORD" pg_dump -h $APP_DB_HOST -p $APP_DB_PORT -U $APP_DB_USER --clean --if-exists -w $APP_DB_NAME 2> "$APP_BACKUP_DIR/$APP_DB_NAME-$TIMESTAMP.log" | gzip -c > "$APP_BACKUP_DIR/$APP_DB_NAME-$TIMESTAMP.tmp"
 mv "$APP_BACKUP_DIR/$APP_DB_NAME-$TIMESTAMP.tmp" "$APP_BACKUP_DIR/$APP_DB_NAME-$TIMESTAMP.gz"
 cp "$APP_BACKUP_DIR/$APP_DB_NAME-$TIMESTAMP.log" "$APP_BACKUP_DIR/$APP_DB_NAME-last.log"
 echo "Backup finished successfully."
