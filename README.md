@@ -3,7 +3,7 @@ pg-backup
 
 A side-car container to back up and restore PostgreSQL databases.
 
-Version 1.2.0
+Version 1.2.1
 
 Example usage
 -------------
@@ -48,6 +48,12 @@ Development informations
 
 Change log
 ----------
+
+Version 1.2.1 -- 2026-11-04
+
+- "clean backup" with "if exists" clauses
+- secure password
+- log to stdout0
 
 Version 1.2.0 -- 2025-09-15
 
