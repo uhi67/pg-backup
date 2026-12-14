@@ -1,4 +1,4 @@
-FROM postgres:13
+FROM postgres:17-alpine
 RUN apt-get update && apt-get install -y cron
 COPY src/backup.sh /usr/local/bin/backup.sh
 COPY src/restore.sh /usr/local/bin/restore.sh
