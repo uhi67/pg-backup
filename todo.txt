@@ -1,0 +1,3 @@
+  - a restore.sh egy tranzakcióban, az első hibánál megállva töltsön vissza (psql -1 -v ON_ERROR_STOP=1); -- ez 9.6 esetén elrontaná. Javaslat:  zcat "$f" | sed '/^SET transaction_timeout/d' | psql ... -1 -v ON_ERROR_STOP=1
+  - legyen olyan kapcsolója, amely előbb kiüríti az adatbázist;
+  - a backup.sh jelezze, ha a pg_dump hibára futott (set -o pipefail).
