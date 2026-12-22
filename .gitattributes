@@ -1,2 +1,3 @@
 *.sh text eol=lf
+src/crontab text eol=lf
 
